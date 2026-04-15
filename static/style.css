@@ -1,0 +1,334 @@
+:root {
+    --bg-color: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --text-main: #f8fafc;
+    --text-sub: #94a3b8;
+    --danger: #ef4444;
+    --success: #10b981;
+    --sidebar-w: 260px;
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow: hidden;
+    height: 100vh;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: var(--sidebar-w);
+    background: var(--sidebar-bg, rgba(15, 23, 42, 0.9));
+    border-right: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 10px;
+    margin-bottom: 30px;
+}
+
+.logo-icon { font-size: 28px; }
+.logo-text { font-size: 20px; font-weight: 700; color: #fff; }
+
+.nav-menu { flex: 1; }
+
+.nav-item {
+    display: block;
+    padding: 14px 18px;
+    color: var(--nav-text, var(--text-sub));
+    text-decoration: none;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.nav-item:hover {
+    background: var(--nav-hover-bg, rgba(255, 255, 255, 0.05));
+    color: var(--text-main);
+}
+
+.nav-item.active {
+    background: var(--primary);
+    color: var(--nav-active-text, #fff) !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* Header */
+.header {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.content-grid {
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Cards */
+.card {
+    background: rgba(30, 41, 59, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+.card-title {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #fff, #94a3b8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.card-title button,
+.card-title select,
+.card-title .btn,
+.card-title span {
+    -webkit-text-fill-color: initial;
+    background-clip: initial;
+    -webkit-background-clip: initial;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#page-content > div {
+    animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+
+/* Status Badge */
+.status-badge {
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 700;
+}
+.disconnected { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+.connected { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 4px; }
+
+/* Swatch Grids */
+.swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s;
+    border: 2px solid transparent;
+}
+
+.swatch:hover {
+    transform: scale(1.3);
+    box-shadow: 0 4px 12px rgba(255,255,255,0.2);
+    z-index: 10;
+}
+
+.swatch.active {
+    border: 2px solid #fff;
+    transform: scale(1.1);
+}
+
+/* Liquid Progress Bar */
+#liquid-progress-modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center; z-index: 9999;
+    opacity: 0; pointer-events: none; transition: opacity 0.4s;
+}
+#liquid-progress-modal.show {
+    opacity: 1; pointer-events: auto;
+}
+.progress-card {
+    background: var(--card-bg); border-radius: 20px; padding: 40px; width: 420px;
+    border: 1px solid var(--glass-border); box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    text-align: center;
+}
+.liquid-bar-container {
+    width: 100%; height: 14px; background: rgba(0,0,0,0.3); border-radius: 99px;
+    margin: 25px 0 15px 0; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+.liquid-bar {
+    width: 0%; height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, var(--primary), #a855f7, #ec4899, var(--primary));
+    background-size: 300% 100%;
+    animation: liquidFlow 2s linear infinite;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 15px var(--primary);
+}
+@keyframes liquidFlow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+}
+.progress-text { font-size: 13px; color: var(--text-sub); margin-bottom: 5px; word-break: break-all; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.progress-percentage { font-size: 32px; font-weight: 800; font-family: 'Consolas', monospace; color: var(--text-main); margin-top: 10px; }
+
+/* ====== Light Mode Comprehensive Overrides ====== */
+body.light-mode .sidebar {
+    box-shadow: 2px 0 15px rgba(0, 0, 0, 0.06);
+}
+
+body.light-mode .header {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+body.light-mode .card {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+body.light-mode .card:hover {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .card-title {
+    background: linear-gradient(90deg, #1e293b, #475569);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+body.light-mode input,
+body.light-mode textarea,
+body.light-mode select {
+    background: var(--input-bg, rgba(0, 0, 0, 0.05)) !important;
+    color: var(--input-text, #1e293b) !important;
+    border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+body.light-mode input::placeholder,
+body.light-mode textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+body.light-mode .btn {
+    color: var(--btn-secondary-text, #334155);
+}
+
+body.light-mode .btn-primary {
+    color: #fff !important;
+}
+
+body.light-mode .status-badge.disconnected {
+    background: rgba(239, 68, 68, 0.08);
+}
+
+body.light-mode .status-badge.connected {
+    background: rgba(16, 185, 129, 0.08);
+}
+
+body.light-mode pre {
+    background: var(--code-bg, #f1f5f9) !important;
+    color: var(--code-text, #0f172a) !important;
+}
+
+body.light-mode ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+body.light-mode .logo-text {
+    color: #1e293b;
+}
+
+body.light-mode #mini-progress-widget {
+    background: rgba(0, 0, 0, 0.03) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.light-mode .progress-card {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .glass-segmented {
+    background: rgba(0, 0, 0, 0.04) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}

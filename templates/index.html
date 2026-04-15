@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADB Toolkit Web Pro</title>
+    <link rel="stylesheet" href="/static/style.css?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">⚙️</span>
+                <span class="logo-text">Toolkit Web</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-page="device">📱 设备与连接</a>
+                <a href="#" class="nav-item" data-page="file">📁 文件传输</a>
+                <a href="#" class="nav-item" data-page="app">📦 应用管理</a>
+                <a href="#" class="nav-item" data-page="log">📋 实时日志</a>
+                <a href="#" class="nav-item" data-page="excel">📊 Excel 同步</a>
+                <a href="#" class="nav-item" data-page="gallery">🎞️ 媒体画廊</a>
+                <a href="#" class="nav-item" data-page="history">📜 历史与审计</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div id="mini-progress-widget"
+                    style="display:none; background:rgba(0,0,0,0.1); border-radius:12px; padding:12px; margin-bottom:15px; cursor:pointer; border: 1px solid var(--glass-border); transition: 0.2s;"
+                    onclick="LiquidProgress.maximize()" onmouseover="this.style.background='rgba(0,0,0,0.2)'"
+                    onmouseout="this.style.background='rgba(0,0,0,0.1)'">
+                    <div
+                        style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-sub); margin-bottom:6px;">
+                        <span id="mini-progress-title"
+                            style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:600;">正在执行...</span>
+                        <span id="mini-progress-percent" style="font-weight:bold; color:var(--text-main);">0%</span>
+                    </div>
+                    <div class="liquid-bar-container" style="height:6px; margin:0;">
+                        <div id="mini-liquid-bar" class="liquid-bar"></div>
+                    </div>
+                </div>
+                <button class="btn"
+                    style="width: 100%; justify-content: center; background: rgba(255,255,255,0.05); color: var(--text-main); margin-bottom: 20px; border: 1px solid var(--glass-border); font-size: 14px; padding: 12px;"
+                    onclick="toggleThemeModal()">🎨 外观与主题</button>
+                <div id="device-status" class="status-badge disconnected">● 未连接</div>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <header class="header">
+                <h1 id="page-title">设备管理</h1>
+                <div class="header-actions">
+                    <button id="refresh-devices" onclick="refreshDevices()" class="btn btn-primary">🔄 刷新设备</button>
+                </div>
+            </header>
+
+            <section id="page-content" class="content-grid">
+                <!-- 动态内容将注入此处 -->
+            </section>
+        </main>
+    </div>
+
+    <!-- 弹窗/通知等 -->
+    <div id="notification-host"></div>
+
+    <!-- 流体动画进度条悬浮窗 -->
+    <div id="liquid-progress-modal">
+        <div class="progress-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <h3 id="progress-title" style="margin: 0; color: var(--text-main);">处理中...</h3>
+                <div style="display: flex; gap: 5px;">
+                    <button class="btn"
+                        style="padding: 5px 12px; font-weight: bold; font-size: 14px; background: rgba(255,255,255,0.1); color: var(--text-main);"
+                        onclick="LiquidProgress.minimize()">—</button>
+                    <button class="btn"
+                        style="padding: 5px 12px; font-weight: bold; font-size: 14px; background: rgba(239, 68, 68, 0.2); color: var(--danger);"
+                        onclick="LiquidProgress.cancel()">✕</button>
+                </div>
+            </div>
+            <div class="liquid-bar-container">
+                <div id="liquid-bar" class="liquid-bar"></div>
+            </div>
+            <div id="progress-text" class="progress-text">请稍候...</div>
+            <div id="progress-percentage" class="progress-percentage">0%</div>
+        </div>
+    </div>
+
+    <!-- 主题配色悬浮窗 -->
+    <div id="theme-modal"
+        style="position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 9999; opacity: 0; pointer-events: none; transition: opacity 0.3s;">
+        <div class="progress-card"
+            style="width: 540px; text-align: left; position: relative; max-height: 80vh; overflow-y: auto;">
+            <div style="position: absolute; top: 18px; right: 20px; cursor: pointer; color: var(--text-sub); font-size: 20px;"
+                onclick="toggleThemeModal()">✕</div>
+            <h2 id="theme-modal-title" style="margin-bottom: 30px; color: var(--text-main); font-size: 22px;">🎨 外观与个性化
+            </h2>
+
+            <div style="margin-bottom: 30px;">
+                <div id="theme-color-label"
+                    style="color: var(--text-sub); font-size: 14px; font-weight: 600; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+                    🎨 主题焦点 (15款)</div>
+                <div class="swatch-grid" id="theme-swatches" style="grid-template-columns: repeat(5, 1fr); gap: 15px;">
+                </div>
+            </div>
+
+            <div>
+                <div id="bg-color-label"
+                    style="color: var(--text-sub); font-size: 14px; font-weight: 600; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+                    🏠 全局背景 (4系列 20款)</div>
+                <div id="bg-swatches"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js?v=29"></script>
+</body>
+
+</html>
